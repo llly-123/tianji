@@ -1,0 +1,62 @@
+﻿server:
+  port: 8084  #绔彛
+  tomcat:
+    uri-encoding: UTF-8   #鏈嶅姟缂栫爜
+spring:
+  profiles:
+    active: dev
+  application:
+    name: media-service
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        shared-configs: # 鍏变韩閰嶇疆
+          - data-id: shared-spring.yaml # 鍏变韩spring閰嶇疆
+            refresh: false
+          - data-id: shared-redis.yaml # 鍏变韩redis閰嶇疆
+            refresh: false
+          - data-id: shared-logs.yaml # 鍏变韩鏃ュ織閰嶇疆
+            refresh: false
+          - data-id: shared-mybatis.yaml # 鍏变韩mybatis閰嶇疆
+            refresh: false
+          - data-id: shared-feign.yaml # 鍏变韩feign閰嶇疆
+            refresh: false
+tj:
+  swagger:
+    enable: true
+    package-path: com.tianji.media.controller
+    title: 澶╂満瀛﹀爞 - 濯掕祫涓績鎺ュ彛鏂囨。
+    description: 璇ユ湇鍔″寘鍚浘鐗囩鐞嗐€佸獟璧勭鐞嗙瓑
+    contact-name: 浼犳櫤鏁欒偛路鐮旂┒闄?
+    contact-url: http://www.itcast.cn/
+    contact-email: zhanghuyi@itcast.cn
+    version: v1.0
+    enableResponseWrap: true
+  auth:
+    resource:
+      enable: true
+      excludeLoginPaths:
+        - /medias/signature/play
+  jdbc:
+    database: tj_media
+  platform:
+    file: TENCENT
+    media: TENCENT
+  tencent:
+    appId: 1312394356
+    secretId: your-tencent-secret-id
+    secretKey: your-tencent-secret-key
+    vod:
+      enable: true
+      vodValidSeconds: 7776000
+      region: "ap-shanghai"
+      procedure: "wisehub-base"
+      urlKey: "your-url-key"
+      pfcg: "basicDrmPreset"
+    cos:
+      enable: true
+      region: "ap-shanghai"
+      bucket: wisehub
+      multipartUploadThreshold: 5242880 # 5mb锛岃Е鍙戝垎鐗囦笂浼犵殑闃堝€?
+      minimumUploadPartSize: 1048576 # 1mb锛屽垎鐗囩殑鏈€灏忓ぇ灏

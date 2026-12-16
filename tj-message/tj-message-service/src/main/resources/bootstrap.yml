@@ -1,0 +1,53 @@
+﻿server:
+  port: 8085  #绔彛
+  tomcat:
+    uri-encoding: UTF-8   #鏈嶅姟缂栫爜
+spring:
+  profiles:
+    active: dev
+  application:
+    name: message-service
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        shared-configs: # 鍏变韩閰嶇疆
+          - data-id: shared-spring.yaml # 鍏变韩spring閰嶇疆
+            refresh: false
+          - data-id: shared-redis.yaml # 鍏变韩redis閰嶇疆
+            refresh: false
+          - data-id: shared-mybatis.yaml # 鍏变韩mybatis閰嶇疆
+            refresh: false
+          - data-id: shared-logs.yaml # 鍏变韩鏃ュ織閰嶇疆
+            refresh: false
+          - data-id: shared-feign.yaml # 鍏变韩feign閰嶇疆
+            refresh: false
+          - data-id: shared-mq.yaml # 鍏变韩mq閰嶇疆
+            refresh: false
+tj:
+  swagger:
+    enable: true
+    enableResponseWrap: true
+    package-path: com.tianji.message.controller
+    title: 澶╂満瀛﹀爞 - 娑堟伅涓績鎺ュ彛鏂囨。
+    description: 璇ユ湇鍔＄敤浜庣珯鍐呬俊銆侀€氱煡绠＄悊銆佺煭淇″彂閫佺瓑鍔熻兘
+    contact-name: 浼犳櫤鏁欒偛路鐮旂┒闄?
+    contact-url: http://www.itcast.cn/
+    contact-email: zhanghuyi@itcast.cn
+    version: v1.0
+  auth:
+    resource:
+      enable: true
+      excludeLoginPaths:
+        - /students/register
+        - /users/detail/{isStaff}
+        - /users/list
+        - GET:/users/{id}
+        - /users/{id}/type
+        - /users/ids
+  jdbc:
+    database: tj_message
+  sms:
+    ali:
+      accessId: your-aliyun-access-id
+      accessSecret: your-aliyun-access-secret
